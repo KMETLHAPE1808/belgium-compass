@@ -23,12 +23,12 @@ function LoginForm() {
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim().toLowerCase(),
       options: {
-        emailRedirectTo: `${window.location.origin}/`,
+        emailRedirectTo: ${window.location.origin}/auth/callback,
       },
     })
 
     if (error) {
-      setError('Access denied. Only active Belgium Campus staff emails are permitted.')
+      setError(error.message || 'Access denied. Only active Belgium Campus staff emails are permitted.')
     } else {
       setSent(true)
     }
